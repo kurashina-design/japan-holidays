@@ -106,14 +106,21 @@ public class HolidaysTest {
         assertThrows(IllegalArgumentException.class, () -> Holidays.getHolidaysForMonth(1955, 0));
         assertThrows(IllegalArgumentException.class, () -> Holidays.getHolidaysForMonth(1955, 13));
         assertThrows(IllegalArgumentException.class, () -> Holidays.getHolidaysForMonth(9999, 5));
-        assertThrows(IllegalArgumentException.class, () -> Holidays.getHolidays(1955, null));
-        assertThrows(IllegalArgumentException.class, () -> Holidays.getHolidaysForMonth(1955, 5, null));
         assertThrows(IllegalArgumentException.class, () -> Holidays.getHoliday(2026, 2, 29));
         assertThrows(IllegalArgumentException.class, () -> Holidays.getHoliday(9999, 1, 1));
     }
 
     @Test
-    public void rejectsNullDate() {
-        assertThrows(IllegalArgumentException.class, () -> Holidays.getHoliday(null));
+    public void holidayHasReadableString() {
+        assertEquals("Holiday[date=2026-11-23, name=勤労感謝の日, japaneseEraDate=令和8年11月23日]",
+                Holidays.getHoliday(2026, 11, 23).get().toString());
+    }
+
+    @Test
+    public void rejectsNullArguments() {
+        assertThrows(NullPointerException.class, () -> Holidays.getHoliday(null));
+        assertThrows(NullPointerException.class, () -> Holidays.isHoliday(null));
+        assertThrows(NullPointerException.class, () -> Holidays.getHolidays(1955, null));
+        assertThrows(NullPointerException.class, () -> Holidays.getHolidaysForMonth(1955, 5, null));
     }
 }

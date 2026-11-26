@@ -23,8 +23,11 @@ is_holiday(date(2026, 11, 23))  # True
 ```
 
 Year and month listings default to ascending date order and accept order="desc".
-Daily lookups return a Holiday object. A covered day without a holiday returns None. Invalid inputs and uncovered
-years raise ValueError.
+Daily lookups return a Holiday object. A covered day without a holiday returns None.
+`get_holiday` takes a `datetime.date` or the integer year, month, and day as
+positional arguments. Arguments of the wrong type, such as a string or a
+`datetime`, raise TypeError. Invalid dates, months, orders, and uncovered years
+raise ValueError.
 
 Holiday objects contain `name`, `date` (datetime.date), and `japanese_era_date`
 (for example, 令和8年1月1日). Use `holiday.date.isoformat()` for JSON dates.

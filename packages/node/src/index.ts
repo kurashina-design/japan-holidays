@@ -35,6 +35,9 @@ for (const [date, name] of rows) {
 }
 
 function checkYear(year: number): void {
+  if (typeof year !== "number") {
+    throw new TypeError("Expected a year number");
+  }
   if (!Number.isInteger(year) || year < 1 || year > 9999) {
     throw new RangeError("Expected a Gregorian year from 1 to 9999");
   }
@@ -46,15 +49,19 @@ function checkYear(year: number): void {
 export function getHoliday(date: string): Holiday | null;
 export function getHoliday(year: number, month: number, day: number): Holiday | null;
 export function getHoliday(dateOrYear: string | number, month?: number, day?: number): Holiday | null {
-  let date = dateOrYear;
+  let date: string;
   if (typeof dateOrYear === "number" && typeof month === "number" && typeof day === "number") {
     if (![dateOrYear, month, day].every(Number.isInteger)) {
       throw new RangeError("Invalid Gregorian date");
     }
     const parts = [String(dateOrYear).padStart(4, "0"), String(month).padStart(2, "0"), String(day).padStart(2, "0")];
     date = parts.join("-");
+  } else if (typeof dateOrYear === "string" && month === undefined && day === undefined) {
+    date = dateOrYear;
+  } else {
+    throw new TypeError("Expected a YYYY-MM-DD string or year, month and day numbers");
   }
-  if (typeof date !== "string" || date.length !== 10 || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) {
+  if (date.length !== 10 || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)) {
     throw new RangeError("Expected YYYY-MM-DD or integer year, month and day");
   }
   const year = Number(date.slice(0, 4));
@@ -78,6 +85,9 @@ export type SortOrder = "asc" | "desc";
 
 export function getHolidays(year: number, order: SortOrder = "asc"): readonly Holiday[] {
   checkYear(year);
+  if (typeof order !== "string") {
+    throw new TypeError("Expected asc or desc");
+  }
   if (order !== "asc" && order !== "desc") {
     throw new RangeError("Expected asc or desc");
   }
@@ -93,6 +103,9 @@ export function getHolidaysForMonth(
   month: number,
   order: SortOrder = "asc",
 ): readonly Holiday[] {
+  if (typeof month !== "number") {
+    throw new TypeError("Expected a month number");
+  }
   if (!Number.isInteger(month) || month < 1 || month > 12) {
     throw new RangeError("Expected a month from 1 to 12");
   }

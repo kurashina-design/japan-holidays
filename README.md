@@ -50,7 +50,8 @@ Holidays.isHoliday(LocalDate.of(2026, 11, 23)); // true
 
 Run `npm install @kurashina/japan-holidays` after release. For a local build, run
 `npm ci` and `npm pack` in `packages/node`, then install the generated tarball.
-The package uses ESM and includes TypeScript declarations.
+The package is ESM and includes TypeScript declarations. CommonJS code can
+load it with `require()` on Node.js 22.12 or later.
 
 ```ts
 import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina/japan-holidays";
@@ -110,10 +111,16 @@ in TypeScript, and `Optional[Holiday]` in Python.
 
 For an ordinary day in a covered year, the predicate returns false. The daily
 lookup returns `Optional.empty()` in Java, `null` in TypeScript, and `None` in
-Python. Invalid inputs and uncovered years raise `IllegalArgumentException`
-in Java, `RangeError` in TypeScript, and `ValueError` in Python. Java date
-construction may throw before calling Japan Holidays. Dates use the Gregorian
-calendar without local time zone conversion.
+Python.
+
+Arguments of the wrong type raise `TypeError` in TypeScript and Python, such as
+a `Date` object in TypeScript, or a string or `datetime` in Python. A `null`
+argument in Java throws `NullPointerException`. Values of the right type that
+are invalid, such as February 30, month 13, an unknown order, or a year outside
+the coverage, raise `IllegalArgumentException` in Java, `RangeError` in
+TypeScript, and `ValueError` in Python. Java date construction may throw before
+calling Japan Holidays. Python's `get_holiday` takes positional arguments only.
+Dates use the Gregorian calendar without local time zone conversion.
 
 ## Holiday objects
 

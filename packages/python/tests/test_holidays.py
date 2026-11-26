@@ -78,14 +78,27 @@ class HolidaysTest(unittest.TestCase):
                 with self.assertRaises(AttributeError):
                     holiday.japanese_era_date = "changed"
 
-    def test_invalid_python_values(self):
-        for day in [None, "2026-01-01", datetime(2026, 1, 1)]:
-            with self.assertRaises(ValueError):
-                get_holiday(day)
-        for year in [True, "2026", 2026.5]:
-            with self.assertRaises(ValueError):
+    def test_invalid_python_types(self):
+        for args in [(None,), ("2026-01-01",), (datetime(2026, 1, 1),), (2026, 11),
+                     (2026, "11", 23), (True, 11, 23), (date(2026, 11, 23), 1)]:
+            with self.subTest(args=args), self.assertRaises(TypeError):
+                get_holiday(*args)
+        for day in [None, "2026-01-01", datetime(2026, 1, 1), 2026]:
+            with self.subTest(day=day), self.assertRaises(TypeError):
+                is_holiday(day)
+        for year in [True, "2026", 2026.5, None]:
+            with self.subTest(year=year), self.assertRaises(TypeError):
                 get_holidays(year)
-        for month in [0, 13, True, "5", 1.5]:
+        for month in [True, "5", 1.5]:
+            with self.subTest(month=month), self.assertRaises(TypeError):
+                get_holidays_for_month(1955, month)
+        with self.assertRaises(TypeError):
+            get_holidays(1955, 1)
+        with self.assertRaises(TypeError):
+            get_holiday(year=2026, month=11, day=23)
+
+    def test_invalid_python_values(self):
+        for month in [0, 13]:
             with self.assertRaises(ValueError):
                 get_holidays_for_month(1955, month)
         with self.assertRaises(ValueError):

@@ -29,9 +29,9 @@ empty_month_holidays = get_holidays_for_month(year, 6)
 # 指定日の祝日オブジェクト。年・月・日の整数、または datetime.date を渡せます。
 holiday = get_holiday(year, 1, 1)
 holiday_from_date = get_holiday(date(year, 11, 23))
-holiday_name = holiday.name  # "勤労感謝の日"
-holiday_iso_date = holiday.date.isoformat()  # "2026-11-23"
-holiday_japanese_era_date = holiday.japanese_era_date  # "令和8年11月23日"
+holiday_name = holiday.name  # "元日"
+holiday_iso_date = holiday.date.isoformat()  # "2026-01-01"
+holiday_japanese_era_date = holiday.japanese_era_date  # "令和8年1月1日"
 ordinary_day_name = get_holiday(year, 11, 24)  # None
 
 # JSON用に日付をISO文字列へ変換した例。

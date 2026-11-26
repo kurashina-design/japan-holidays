@@ -59,6 +59,7 @@ jobs:
           for entry in META-INF/LICENSE META-INF/NOTICE jp/kurashina/japanholidays/holidays.tsv; do
             grep -Fx "$entry" <<< "$entries"
           done
+          unzip -p "$main_jar" META-INF/MANIFEST.MF | grep -F "Automatic-Module-Name: jp.kurashina.japanholidays"
           test -f packages/java/target/japan-holidays-*-sources.jar
           test -f packages/java/target/japan-holidays-*-javadoc.jar
           jar tf packages/java/target/japan-holidays-*-sources.jar | grep -Fx jp/kurashina/japanholidays/Holidays.java

@@ -35,7 +35,7 @@ Holidays.isHoliday(LocalDate.of(2026, 11, 23)); // true
 
 ### Node.js 22以上（TypeScript / JavaScript）
 
-公開後は `npm install @kurashina/japan-holidays` でインストールできます。開発中は `packages/node` で `npm ci` と `npm pack` を実行し、生成したアーカイブをインストールしてください。ESM形式で、TypeScriptの型定義を同梱しています。
+公開後は `npm install @kurashina/japan-holidays` でインストールできます。開発中は `packages/node` で `npm ci` と `npm pack` を実行し、生成したアーカイブをインストールしてください。ESM形式で、TypeScriptの型定義を同梱しています。CommonJSのコードからも、Node.js 22.12以上なら `require()` で読み込めます。
 
 ```ts
 import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina/japan-holidays";
@@ -86,7 +86,7 @@ is_holiday(date(2026, 11, 23))  # True
 
 年別・月別一覧は読み取り専用で、既定では日付の昇順です。Javaでは `Holidays.SortOrder.ASC` または `Holidays.SortOrder.DESC`、TypeScriptとPythonでは `"asc"` または `"desc"` を指定できます。戻り値の型はそれぞれ `List<Holiday>`、`readonly Holiday[]`、`tuple[Holiday, ...]` です。月は1〜12の整数です。収録年の祝日がない月は空の一覧を返します。日別取得も同じ祝日型を使い、戻り値はJavaが `Optional<Holiday>`、TypeScriptが `Holiday | null`、Pythonが `Optional[Holiday]` です。
 
-収録年の通常日は、祝日判定が偽を返します。日別取得の戻り値はJavaでは `Optional.empty()`、TypeScriptでは `null`、Pythonでは `None` です。不正な日付や未収録年には、Javaで `IllegalArgumentException`、TypeScriptで `RangeError`、Pythonで `ValueError` が発生します。無効な `LocalDate` の生成時はJavaの日付APIが先に例外を返します。グレゴリオ暦の日付を使い、ローカルタイムゾーンによる変換は行いません。
+収録年の通常日は、祝日判定が偽を返します。日別取得の戻り値はJavaでは `Optional.empty()`、TypeScriptでは `null`、Pythonでは `None` です。引数の型が違う場合、TypeScriptとPythonでは `TypeError` が発生します。たとえばTypeScriptでの `Date` オブジェクトや、Pythonでの文字列・`datetime` です。Javaで `null` を渡すと `NullPointerException` が発生します。型は正しくても値が不正な場合（2月30日、13月、不明な並び順、未収録年など）は、Javaで `IllegalArgumentException`、TypeScriptで `RangeError`、Pythonで `ValueError` が発生します。無効な `LocalDate` の生成時はJavaの日付APIが先に例外を返します。Pythonの `get_holiday` は位置引数だけを受け付けます。グレゴリオ暦の日付を使い、ローカルタイムゾーンによる変換は行いません。
 
 ## 祝日オブジェクト
 

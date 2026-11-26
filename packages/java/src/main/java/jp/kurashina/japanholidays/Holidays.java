@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /** Japanese public holidays from the Cabinet Office CSV. */
@@ -64,11 +65,11 @@ public final class Holidays {
      *
      * @param date the covered date to look up
      * @return the holiday object, or an empty Optional
+     * @throws NullPointerException if {@code date} is null
+     * @throws IllegalArgumentException if the year is outside the bundled coverage
      */
     public static Optional<Holiday> getHoliday(LocalDate date) {
-        if (date == null) {
-            throw new IllegalArgumentException("Expected a LocalDate");
-        }
+        Objects.requireNonNull(date, "date");
         checkYear(date.getYear());
         return Optional.ofNullable(BY_DATE.get(date));
     }
@@ -107,12 +108,12 @@ public final class Holidays {
      * @param year a covered Gregorian year
      * @param order the requested date order
      * @return the year's holidays
+     * @throws NullPointerException if {@code order} is null
+     * @throws IllegalArgumentException if the year is outside the bundled coverage
      */
     public static List<Holiday> getHolidays(int year, SortOrder order) {
+        Objects.requireNonNull(order, "order");
         checkYear(year);
-        if (order == null) {
-            throw new IllegalArgumentException("Expected ASC or DESC");
-        }
         List<Holiday> holidays = BY_YEAR.get(year);
         if (order == SortOrder.ASC) {
             return holidays;
@@ -140,8 +141,11 @@ public final class Holidays {
      * @param month the month from 1 to 12
      * @param order the requested date order
      * @return the month's holidays
+     * @throws NullPointerException if {@code order} is null
+     * @throws IllegalArgumentException if the month or year is invalid or outside the bundled coverage
      */
     public static List<Holiday> getHolidaysForMonth(int year, int month, SortOrder order) {
+        Objects.requireNonNull(order, "order");
         if (month < 1 || month > 12) {
             throw new IllegalArgumentException("Expected a month from 1 to 12");
         }
@@ -238,6 +242,16 @@ public final class Holidays {
         @Override
         public int hashCode() {
             return 31 * date.hashCode() + name.hashCode();
+        }
+
+        /**
+         * Return a readable representation for logging and debugging.
+         *
+         * @return the date, name and Japanese era date
+         */
+        @Override
+        public String toString() {
+            return "Holiday[date=" + date + ", name=" + name + ", japaneseEraDate=" + japaneseEraDate + "]";
         }
     }
 }

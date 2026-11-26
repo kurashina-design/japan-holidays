@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { test } from "node:test";
 import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina/japan-holidays";
 
@@ -62,17 +63,29 @@ test("holiday objects agree across daily, monthly and annual lookups at era chan
 });
 
 test("invalid JavaScript values", () => {
-  for (const year of ["2026", true, 2026.5, NaN, Infinity]) {
+  for (const year of ["2026", true, null, undefined]) {
+    assert.throws(() => getHolidays(year), TypeError);
+  }
+  for (const year of [2026.5, NaN, Infinity]) {
     assert.throws(() => getHolidays(year), RangeError);
   }
-  for (const value of [null, new Date(), "2026-01-01\n"]) {
-    assert.throws(() => getHoliday(value), RangeError);
+  for (const args of [[null], [new Date()], [2026, 11], [2026, "11", 23], ["2026-11-23", 1]]) {
+    assert.throws(() => getHoliday(...args), TypeError);
   }
-  for (const month of [0, 13, 1.5, "5"]) {
+  assert.throws(() => getHoliday("2026-01-01\n"), RangeError);
+  assert.throws(() => getHolidaysForMonth(1955, "5"), TypeError);
+  for (const month of [0, 13, 1.5]) {
     assert.throws(() => getHolidaysForMonth(1955, month), RangeError);
   }
+  assert.throws(() => getHolidays(1955, 1), TypeError);
   assert.throws(() => getHolidays(1955, "other"), RangeError);
   assert.throws(() => getHolidaysForMonth(1955, 5, "other"), RangeError);
   assert.throws(() => getHoliday(2026, 2, 29), RangeError);
   assert.throws(() => getHoliday(9999, 1, 1), RangeError);
+});
+
+test("CommonJS require loads the same API", () => {
+  const required = createRequire(import.meta.url)("@kurashina/japan-holidays");
+  assert.equal(required.getHoliday, getHoliday);
+  assert.equal(required.getHoliday("2026-11-23").name, "勤労感謝の日");
 });
