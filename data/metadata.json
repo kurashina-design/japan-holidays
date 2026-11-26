@@ -1,0 +1,10 @@
+{
+  "source_url": "https://www8.cao.go.jp/chosei/shukujitsu/syukujitsu.csv",
+  "retrieved_at": "2026-11-17T06:07:58Z",
+  "sha256": "cec37a743c96995cdb9cb52b685c9003634682a9b0e1a640a6b9b96881fe964a",
+  "first_holiday": "1955-01-01",
+  "last_holiday": "2027-11-23",
+  "start_year": 1955,
+  "end_year": 2027,
+  "record_count": 1067
+}

@@ -1,0 +1,28 @@
+# Japan Holidays
+
+Japanese public holiday lookups for Node.js 22+ using bundled Cabinet Office data.
+The package uses ESM and includes TypeScript declarations.
+
+```ts
+import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina/japan-holidays";
+
+console.table(getHolidays(2026));
+getHolidays(2026, "desc");
+
+console.table(getHolidaysForMonth(2026, 5));
+getHolidaysForMonth(2026, 5, "desc");
+
+console.log(getHoliday(2026, 11, 23)); // Holiday object
+getHoliday(2026, 11, 24); // null
+isHoliday("2026-11-23"); // true
+```
+
+Year and month listings default to ascending date order and accept "desc".
+Daily lookups return a Holiday object. A covered day without a holiday returns null. Invalid inputs and uncovered
+years throw RangeError.
+
+Holiday objects contain `name`, `date` (YYYY-MM-DD), and `japaneseEraDate`
+(for example, 令和8年1月1日). Era year one is displayed as 元年.
+
+See the [project documentation](https://github.com/kurashina-design/japan-holidays)
+and the included `NOTICE` for the data source and terms.

@@ -1,0 +1,28 @@
+{
+  "name": "@kurashina/japan-holidays",
+  "version": "0.1.0",
+  "description": "Japanese public holidays from the Cabinet Office CSV",
+  "author": "Kurashina Design",
+  "license": "MIT",
+  "repository": "github:kurashina-design/japan-holidays",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "NOTICE"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,162 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+    inputs:
+      patch-artifact:
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: inputs.patch-artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.patch-artifact }}
+          path: ${{ runner.temp }}/holiday-update
+      - if: inputs.patch-artifact != ''
+        run: git apply "$RUNNER_TEMP/holiday-update/holidays.patch"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: python scripts/update-holidays.py --check
+      - run: python -m unittest discover -s tests -v
+
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: inputs.patch-artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.patch-artifact }}
+          path: ${{ runner.temp }}/holiday-update
+      - if: inputs.patch-artifact != ''
+        run: git apply "$RUNNER_TEMP/holiday-update/holidays.patch"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "8"
+      - run: mvn -B -f packages/java/pom.xml verify
+      - name: Check the JAR contents
+        shell: bash
+        run: |
+          main_jar=$(find packages/java/target -maxdepth 1 -name 'japan-holidays-*.jar' \
+            ! -name '*-sources.jar' ! -name '*-javadoc.jar' -print -quit)
+          entries=$(jar tf "$main_jar")
+          for entry in META-INF/LICENSE META-INF/NOTICE jp/kurashina/japanholidays/holidays.tsv; do
+            grep -Fx "$entry" <<< "$entries"
+          done
+          test -f packages/java/target/japan-holidays-*-sources.jar
+          test -f packages/java/target/japan-holidays-*-javadoc.jar
+          jar tf packages/java/target/japan-holidays-*-sources.jar | grep -Fx jp/kurashina/japanholidays/Holidays.java
+          jar tf packages/java/target/japan-holidays-*-javadoc.jar | grep -Fx jp/kurashina/japanholidays/Holidays.html
+
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["22", "24", "26"]
+    defaults:
+      run:
+        working-directory: packages/node
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: inputs.patch-artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.patch-artifact }}
+          path: ${{ runner.temp }}/holiday-update
+      - if: inputs.patch-artifact != ''
+        run: git apply "$RUNNER_TEMP/holiday-update/holidays.patch"
+        working-directory: .
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check the npm package contents
+        shell: bash
+        run: |
+          package=$(npm pack --silent)
+          entries=$(tar -tzf "$package")
+          for entry in LICENSE NOTICE dist/index.js dist/index.d.ts dist/holidays-data.js; do
+            grep -Fx "package/$entry" <<< "$entries"
+          done
+
+  # Python 3.9 has reached upstream end of life but is still supported as the
+  # system Python of RHEL 9, so test it there.
+  python-rhel9:
+    runs-on: ubuntu-latest
+    container:
+      image: registry.access.redhat.com/ubi9/python-39
+      options: --user 0
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: inputs.patch-artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.patch-artifact }}
+          path: ${{ runner.temp }}/holiday-update
+      - if: inputs.patch-artifact != ''
+        run: git apply "$RUNNER_TEMP/holiday-update/holidays.patch"
+      - run: python -m pip install build
+      - run: python -m build --outdir dist packages/python
+      - run: python -m pip install --no-deps dist/*.whl
+      - run: python -m unittest discover -s packages/python/tests -v
+      - name: Check the wheel and source distribution notices
+        shell: bash
+        run: |
+          wheel_entries=$(python -m zipfile -l dist/*.whl)
+          sdist_entries=$(tar -tzf dist/*.tar.gz)
+          for entry in LICENSE NOTICE; do
+            grep -E "/licenses/${entry}[[:space:]]" <<< "$wheel_entries"
+            grep -E "/$entry$" <<< "$sdist_entries"
+          done
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: inputs.patch-artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.patch-artifact }}
+          path: ${{ runner.temp }}/holiday-update
+      - if: inputs.patch-artifact != ''
+        run: git apply "$RUNNER_TEMP/holiday-update/holidays.patch"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - run: python -m pip install build
+      - run: python -m build --outdir dist packages/python
+      - run: python -m pip install --no-deps dist/*.whl
+      - run: python -m unittest discover -s packages/python/tests -v
+      - name: Check the wheel and source distribution notices
+        shell: bash
+        run: |
+          wheel_entries=$(python -m zipfile -l dist/*.whl)
+          sdist_entries=$(tar -tzf dist/*.tar.gz)
+          for entry in LICENSE NOTICE; do
+            grep -E "/licenses/${entry}[[:space:]]" <<< "$wheel_entries"
+            grep -E "/$entry$" <<< "$sdist_entries"
+          done

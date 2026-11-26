@@ -1,0 +1,89 @@
+name: Update holidays
+
+on:
+  schedule:
+    - cron: "37 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-holidays
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.refresh.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - id: refresh
+        run: |
+          python scripts/update-holidays.py
+          python scripts/update-holidays.py --check
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --binary > "$RUNNER_TEMP/holidays.patch"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.refresh.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: holiday-update
+          path: ${{ runner.temp }}/holidays.patch
+          retention-days: 1
+
+  verify:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    uses: ./.github/workflows/verify.yml
+    with:
+      patch-artifact: holiday-update
+
+  pull-request:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: holiday-update
+          path: ${{ runner.temp }}/holiday-update
+      - name: Open a pull request for the verified snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git apply --index "$RUNNER_TEMP/holiday-update/holidays.patch"
+          digest=$(python3 -c 'import json; print(json.load(open("data/metadata.json"))["sha256"])')
+          branch="automation/holidays-$digest"
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            exit 0
+          fi
+
+          # Reuse a matching branch if an earlier run pushed it before failing to open the PR.
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            git fetch --no-tags origin "$branch"
+            git diff --cached --exit-code FETCH_HEAD -- . ':(exclude)data/metadata.json'
+            git show FETCH_HEAD:data/metadata.json | python3 -c 'import json, sys; assert json.load(sys.stdin)["sha256"] == sys.argv[1]' "$digest"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update Cabinet Office holiday data"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --base "$GITHUB_REF_NAME" --head "$branch" \
+            --title "Update Cabinet Office holiday data" \
+            --body "Refresh the bundled data from the Cabinet Office CSV. Snapshot SHA-256: $digest. The data checks and three language builds passed in this workflow run."
