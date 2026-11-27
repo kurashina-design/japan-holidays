@@ -92,6 +92,10 @@ provide("docsNavigation", docsNavigation);
     <UFooter>
       <template #left>
         <div class="text-sm text-muted space-y-1">
+          <ULink to="https://github.com/kurashina-design" target="_blank" class="mb-3 flex items-center gap-2">
+            <span>{{ t("footer.by") }}</span>
+            <BrandLogo class="h-4" />
+          </ULink>
           <p>{{ t("footer.copyright") }}</p>
           <p>{{ t("footer.data") }}</p>
         </div>

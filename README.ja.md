@@ -156,3 +156,5 @@ npx nuxt generate # .output/public に静的ファイルを出力
 ```
 
 サイトは <https://kurashina-design.github.io/japan-holidays/> で公開します。`main` へのpushでサイト、データ、Node.js版のソースが変わると、Pagesワークフローが `NUXT_APP_BASE_URL=/japan-holidays/` を指定して生成し、公開します。リポジトリが非公開の間は実行されません。
+
+`site/public/brand` のKurashina Designロゴは、公式ファイルを変更せずに複製したものです。MITライセンスの対象ではありません。[Kurashina Designのブランド方針](https://github.com/kurashina-design/.github/blob/main/BRAND.ja.md)が認める範囲で使用してください。

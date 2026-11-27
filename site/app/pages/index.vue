@@ -2,6 +2,7 @@
 import metadata from "../../../data/metadata.json";
 
 const { t } = useI18n();
+const coverage = { start: metadata.start_year, end: metadata.end_year };
 const localePath = useLocalePath();
 
 useSeoMeta({
@@ -60,9 +61,20 @@ const installs = [
       </UTabs>
     </UPageSection>
 
+    <UPageSection :title="t('brand.title')" :description="t('brand.description')">
+      <template #headline>
+        <div class="flex justify-center mb-2">
+          <BrandLogo class="h-8 sm:h-10" />
+        </div>
+      </template>
+      <template #links>
+        <UButton :label="t('brand.link')" to="https://github.com/kurashina-design" target="_blank" icon="i-simple-icons-github" color="neutral" variant="outline" />
+      </template>
+    </UPageSection>
+
     <UPageSection
       :title="t('source.title')"
-      :description="t('source.description', { start: metadata.start_year, end: metadata.end_year })"
+      :description="t('source.description', coverage)"
       :links="[{ label: t('source.link'), to: localePath('/docs/data-and-license'), color: 'neutral', variant: 'outline', trailingIcon: 'i-lucide-arrow-right' }]"
     />
   </div>

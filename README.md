@@ -232,3 +232,8 @@ The site is published at <https://kurashina-design.github.io/japan-holidays/> by
 `main` that changes the site, the data, or the Node.js source. The workflow
 generates it with `NUXT_APP_BASE_URL=/japan-holidays/`. It is skipped while
 the repository is private.
+
+The Kurashina Design logo files in `site/public/brand` are unchanged copies of
+the official files. They are not covered by the MIT License. Use them only as
+the [Kurashina Design brand policy](https://github.com/kurashina-design/.github/blob/main/BRAND.md)
+allows.

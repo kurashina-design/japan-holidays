@@ -60,7 +60,13 @@
   "footer": {
     "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design). ソースコードはMITライセンスです。",
     "data": "祝日データ：内閣府",
-    "builtWith": "このサイトは{nuxt}、{ui}、{content}で作っています。"
+    "builtWith": "このサイトは{nuxt}、{ui}、{content}で作っています。",
+    "by": "開発："
   },
-  "notFound": "ページが見つかりません"
+  "notFound": "ページが見つかりません",
+  "brand": {
+    "title": "Kurashina Designについて",
+    "description": "Japan Holidaysは、「暮らし + いいな」をブランドコンセプトとするKurashina Designが開発しているオープンソースプロジェクトです。",
+    "link": "GitHubのKurashina Design"
+  }
 }
