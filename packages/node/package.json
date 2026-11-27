@@ -10,7 +10,11 @@
   "homepage": "https://japan-holidays.kurashina.jp/",
   "bugs": { "url": "https://github.com/kurashina-design/japan-holidays/issues" },
   "keywords": ["japan", "japanese", "holiday", "holidays", "public-holidays", "calendar", "shukujitsu", "祝日"],
-  "repository": "github:kurashina-design/japan-holidays",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kurashina-design/japan-holidays.git",
+    "directory": "packages/node"
+  },
   "type": "module",
   "engines": { "node": ">=22" },
   "types": "./dist/index.d.ts",
