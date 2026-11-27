@@ -212,6 +212,8 @@ and approve pull requests**. The update workflow runs verification before
 creating the PR. The separate checks on a bot-created PR may require a
 repository member with write access to approve their run.
 Package publication is a manual release task.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes and the
+license terms for contributions.
 
 ## Website
 
