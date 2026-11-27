@@ -52,6 +52,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    baseUrl: process.env.SITE_ORIGIN || "https://kurashina-design.github.io",
     defaultLocale: "en",
     strategy: "prefix_except_default",
     detectBrowserLanguage: false,

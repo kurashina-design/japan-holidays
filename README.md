@@ -228,5 +228,7 @@ npm run dev       # http://localhost:3000
 npx nuxt generate # static files in .output/public
 ```
 
-To publish under a sub-path, such as GitHub Pages, set
-`NUXT_APP_BASE_URL=/japan-holidays/` when generating.
+The site is published at <https://kurashina-design.github.io/japan-holidays/> by the Pages workflow on each push to
+`main` that changes the site, the data, or the Node.js source. The workflow
+generates it with `NUXT_APP_BASE_URL=/japan-holidays/`. It is skipped while
+the repository is private.

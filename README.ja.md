@@ -155,4 +155,4 @@ npm run dev       # http://localhost:3000
 npx nuxt generate # .output/public に静的ファイルを出力
 ```
 
-GitHub Pagesなどのサブパスで公開する場合は、生成時に `NUXT_APP_BASE_URL=/japan-holidays/` を指定します。
+サイトは <https://kurashina-design.github.io/japan-holidays/> で公開します。`main` へのpushでサイト、データ、Node.js版のソースが変わると、Pagesワークフローが `NUXT_APP_BASE_URL=/japan-holidays/` を指定して生成し、公開します。リポジトリが非公開の間は実行されません。
