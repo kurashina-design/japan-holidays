@@ -67,7 +67,7 @@ PYTHONPATH=packages/python/src python3 -m unittest discover -s packages/python/t
 
 ## セキュリティ上の問題の報告
 
-セキュリティ上の脆弱性は、公開Issueで報告しないでください。このリポジトリの **Security** タブにある、GitHubの非公開の脆弱性報告機能を使用してください。
+セキュリティ上の脆弱性は、公開Issueで報告しないでください。このリポジトリの **Security** タブにある、GitHubの非公開の脆弱性報告機能を使用してください。サポートする版と報告後の流れは [SECURITY.ja.md](SECURITY.ja.md) を参照してください。
 
 ## 変更履歴と版番号
 

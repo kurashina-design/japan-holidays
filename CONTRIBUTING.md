@@ -93,6 +93,7 @@ Update the English and Japanese documents in the same change. This applies to
 
 Do not report security vulnerabilities in public issues. Use GitHub's private
 vulnerability reporting on the **Security** tab of this repository instead.
+See [SECURITY.md](SECURITY.md) for the supported versions and what to expect.
 
 ## Changelog and versions
 

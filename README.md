@@ -213,8 +213,9 @@ creating the PR. The separate checks on a bot-created PR may require a
 repository member with write access to approve their run.
 Package publication is a manual release task.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes and the
-license terms for contributions, and [CHANGELOG.md](CHANGELOG.md) for the
-changes in each release.
+license terms for contributions, [CHANGELOG.md](CHANGELOG.md) for the
+changes in each release, and [SECURITY.md](SECURITY.md) for reporting a
+vulnerability.
 
 ## Website
 
