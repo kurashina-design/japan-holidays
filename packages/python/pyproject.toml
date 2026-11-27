@@ -12,11 +12,24 @@ license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Tomohiro Kaneda (Kurashina Design)", email = "oss@kurashina.jp" }]
 dependencies = []
+keywords = ["japan", "japanese", "holiday", "holidays", "public holidays", "calendar", "shukujitsu", "祝日"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Natural Language :: Japanese",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Scheduling",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
 
 [project.urls]
 Homepage = "https://japan-holidays.kurashina.jp/"
 Documentation = "https://japan-holidays.kurashina.jp/docs/getting-started"
 Repository = "https://github.com/kurashina-design/japan-holidays"
+Issues = "https://github.com/kurashina-design/japan-holidays/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -8,6 +8,8 @@
   },
   "license": "MIT",
   "homepage": "https://japan-holidays.kurashina.jp/",
+  "bugs": { "url": "https://github.com/kurashina-design/japan-holidays/issues" },
+  "keywords": ["japan", "japanese", "holiday", "holidays", "public-holidays", "calendar", "shukujitsu", "祝日"],
   "repository": "github:kurashina-design/japan-holidays",
   "type": "module",
   "engines": { "node": ">=22" },
