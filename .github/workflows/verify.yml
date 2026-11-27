@@ -161,3 +161,34 @@ jobs:
             grep -E "/licenses/${entry}[[:space:]]" <<< "$wheel_entries"
             grep -E "/$entry$" <<< "$sdist_entries"
           done
+
+  site:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - if: inputs.patch-artifact != ''
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ inputs.patch-artifact }}
+          path: ${{ runner.temp }}/holiday-update
+      - if: inputs.patch-artifact != ''
+        run: git apply "$RUNNER_TEMP/holiday-update/holidays.patch"
+        working-directory: .
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npx nuxt typecheck
+      - run: npx nuxt generate
+      - name: Check the generated pages
+        shell: bash
+        run: |
+          for page in index.html ja/index.html docs/getting-started/index.html ja/docs/getting-started/index.html \
+            docs/acknowledgements/index.html ja/docs/acknowledgements/index.html 404.html; do
+            test -f ".output/public/$page"
+          done

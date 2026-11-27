@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "docs": "Docs",
+    "demo": "Try it",
+    "github": "GitHub repository",
+    "language": "日本語",
+    "languageLabel": "Switch to Japanese"
+  },
+  "hero": {
+    "badge": "Java · TypeScript · Python",
+    "title": "Japanese public holidays, straight from the official data",
+    "description": "Lightweight libraries built from the Cabinet Office CSV. Each one ships its data, works offline, and has zero runtime dependencies.",
+    "start": "Get started",
+    "demo": "Try it in the browser"
+  },
+  "features": {
+    "title": "What it does",
+    "official": {
+      "title": "Official data only",
+      "description": "The Cabinet Office CSV is the sole source. Holiday names, including 休日, are kept exactly as published."
+    },
+    "offline": {
+      "title": "Offline, no dependencies",
+      "description": "The data is bundled in each package. Nothing is fetched at run time."
+    },
+    "languages": {
+      "title": "One API in three languages",
+      "description": "Java 8+, Node.js 22+, and Python 3.9+ share the same operations, results, and test cases."
+    },
+    "era": {
+      "title": "Japanese era dates",
+      "description": "Every holiday includes a display date such as 令和8年1月1日, with 元年 for the first year."
+    }
+  },
+  "demo": {
+    "title": "Try it in the browser",
+    "description": "This demo runs the TypeScript library in your browser with the same bundled data.",
+    "year": "Year",
+    "date": "Date",
+    "weekday": "Day",
+    "name": "Name",
+    "era": "Japanese era date",
+    "count": "{count} holidays in {year}",
+    "check": "Check a date",
+    "isHoliday": "{date} is a holiday: {name}",
+    "notHoliday": "{date} is not a public holiday.",
+    "outOfRange": "Enter a date from {start} to {end}."
+  },
+  "install": {
+    "title": "Install"
+  },
+  "source": {
+    "title": "Data source",
+    "description": "Holiday data comes from the Cabinet Office, Government of Japan, under the Public Data License 1.0. Covered years: {start}–{end}.",
+    "link": "Data and license"
+  },
+  "docs": {
+    "toc": "On this page"
+  },
+  "footer": {
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design). Code under the MIT License.",
+    "data": "Holiday data: Cabinet Office, Government of Japan",
+    "builtWith": "Built with {nuxt}, {ui}, and {content}."
+  },
+  "notFound": "Page not found"
+}

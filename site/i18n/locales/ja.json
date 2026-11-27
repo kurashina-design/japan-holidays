@@ -1,0 +1,66 @@
+{
+  "nav": {
+    "docs": "ドキュメント",
+    "demo": "試す",
+    "github": "GitHubリポジトリ",
+    "language": "English",
+    "languageLabel": "英語に切り替え"
+  },
+  "hero": {
+    "badge": "Java · TypeScript · Python",
+    "title": "日本の祝日を、公式データのまま",
+    "description": "内閣府のCSVから作った軽量ライブラリです。3言語ともデータを同梱し、オフラインで動作し、実行時の外部依存はありません。",
+    "start": "はじめる",
+    "demo": "ブラウザで試す"
+  },
+  "features": {
+    "title": "できること",
+    "official": {
+      "title": "公式データだけを使う",
+      "description": "データ源は内閣府のCSVだけです。「休日」を含め、名称は公表されたとおりに保ちます。"
+    },
+    "offline": {
+      "title": "オフライン・依存なし",
+      "description": "データは各パッケージに同梱しています。実行時に通信しません。"
+    },
+    "languages": {
+      "title": "3言語で同じAPI",
+      "description": "Java 8以上、Node.js 22以上、Python 3.9以上で、同じ操作・結果・テストケースを共有します。"
+    },
+    "era": {
+      "title": "和暦の日付",
+      "description": "各祝日に「令和8年1月1日」のような表示用の日付が付きます。初年は「元年」です。"
+    }
+  },
+  "demo": {
+    "title": "ブラウザで試す",
+    "description": "TypeScript版のライブラリを、同じ同梱データでブラウザ上で動かしています。",
+    "year": "年",
+    "date": "日付",
+    "weekday": "曜日",
+    "name": "名称",
+    "era": "和暦",
+    "count": "{year}年の祝日・休日は{count}日",
+    "check": "日付を調べる",
+    "isHoliday": "{date}は祝日です：{name}",
+    "notHoliday": "{date}は祝日ではありません。",
+    "outOfRange": "{start}から{end}までの日付を入力してください。"
+  },
+  "install": {
+    "title": "インストール"
+  },
+  "source": {
+    "title": "データの出典",
+    "description": "祝日データは内閣府「国民の祝日について」のCSVで、公共データ利用規約（第1.0版）に従います。収録年は{start}年～{end}年です。",
+    "link": "データとライセンス"
+  },
+  "docs": {
+    "toc": "このページの内容"
+  },
+  "footer": {
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design). ソースコードはMITライセンスです。",
+    "data": "祝日データ：内閣府",
+    "builtWith": "このサイトは{nuxt}、{ui}、{content}で作っています。"
+  },
+  "notFound": "ページが見つかりません"
+}

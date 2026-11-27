@@ -143,3 +143,16 @@ GitHub Actionsが毎週CSVを確認し、更新があればデータを再生成
 ローカルで更新するには `python3 scripts/update-holidays.py`、保存済みデータを検証するには `python3 scripts/update-holidays.py --check` を実行してください。公式CSVを取得済みの場合は `--csv path/to/syukujitsu.csv` を指定できます。新しいスナップショットの取得時刻にはファイルの更新時刻を使います。
 
 変更を提案する場合は関連するテストを添えてください。共通テストケースは [tests/fixtures](tests/fixtures) に追加し、同梱データは更新スクリプトで生成します。[ローカルテストのコマンド](README.md#updating-data-and-contributing)を参照してください。パッケージ公開はデータ更新と分けて手動で行います。
+
+## ウェブサイト
+
+[site](site) ディレクトリに、英語と日本語のウェブサイトとドキュメントがあります。Nuxt、Nuxt UI、Nuxt Contentで作る静的サイトです。デモはNode.js版のソースを読み込むため、常に同梱データを使います。ウェブサイトのドキュメントはこのREADMEと同じ変更で更新してください。Node.js 22.12以上が必要です。
+
+```sh
+cd site
+npm ci
+npm run dev       # http://localhost:3000
+npx nuxt generate # .output/public に静的ファイルを出力
+```
+
+GitHub Pagesなどのサブパスで公開する場合は、生成時に `NUXT_APP_BASE_URL=/japan-holidays/` を指定します。

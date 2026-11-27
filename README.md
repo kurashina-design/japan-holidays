@@ -212,3 +212,21 @@ and approve pull requests**. The update workflow runs verification before
 creating the PR. The separate checks on a bot-created PR may require a
 repository member with write access to approve their run.
 Package publication is a manual release task.
+
+## Website
+
+The [site](site) directory holds the English and Japanese website and
+documentation, built as a static site with Nuxt, Nuxt UI, and Nuxt Content.
+Its demo imports the Node.js package source, so it always uses the bundled
+data. Update the website documentation together with this README. It requires
+Node.js 22.12 or later.
+
+```sh
+cd site
+npm ci
+npm run dev       # http://localhost:3000
+npx nuxt generate # static files in .output/public
+```
+
+To publish under a sub-path, such as GitHub Pages, set
+`NUXT_APP_BASE_URL=/japan-holidays/` when generating.
