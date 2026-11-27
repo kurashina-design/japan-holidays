@@ -4,7 +4,7 @@
   "description": "Japanese public holidays from the Cabinet Office CSV",
   "author": "Tomohiro Kaneda (Kurashina Design)",
   "license": "MIT",
-  "homepage": "https://kurashina-design.github.io/japan-holidays/",
+  "homepage": "https://japan-holidays.kurashina.jp/",
   "repository": "github:kurashina-design/japan-holidays",
   "type": "module",
   "engines": { "node": ">=22" },

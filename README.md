@@ -228,10 +228,11 @@ npm run dev       # http://localhost:3000
 npx nuxt generate # static files in .output/public
 ```
 
-The site is published at <https://kurashina-design.github.io/japan-holidays/> by the Pages workflow on each push to
-`main` that changes the site, the data, or the Node.js source. The workflow
-generates it with `NUXT_APP_BASE_URL=/japan-holidays/`. It is skipped while
-the repository is private.
+The site is published at <https://japan-holidays.kurashina.jp/> on GitHub Pages by the Pages workflow on
+each push to `main` that changes the site, the data, or the Node.js source.
+It is skipped while the repository is private. To serve a build under a
+sub-path instead, set `NUXT_APP_BASE_URL`, such as `/japan-holidays/`, when
+generating.
 
 The Kurashina Design logo files in `site/public/brand` are unchanged copies of
 the official files. They are not covered by the MIT License. Use them only as

@@ -34,9 +34,10 @@ jobs:
         with:
           node-version: "24"
       - run: npm ci
+      # The site is served at the root of the custom domain
+      # japan-holidays.kurashina.jp, so no base URL is needed. The domain is
+      # set in Settings → Pages, not in a CNAME file.
       - run: npx nuxt generate
-        env:
-          NUXT_APP_BASE_URL: /japan-holidays/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site/.output/public
