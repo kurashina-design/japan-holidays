@@ -5,7 +5,7 @@ The package is ESM and includes TypeScript declarations. CommonJS code can
 load it with `require()` on Node.js 22.12 or later.
 
 ```ts
-import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina/japan-holidays";
+import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina-design/japan-holidays";
 
 console.table(getHolidays(2026));
 getHolidays(2026, "desc");

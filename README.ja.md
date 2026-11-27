@@ -35,10 +35,10 @@ Holidays.isHoliday(LocalDate.of(2026, 11, 23)); // true
 
 ### Node.js 22以上（TypeScript / JavaScript）
 
-公開後は `npm install @kurashina/japan-holidays` でインストールできます。開発中は `packages/node` で `npm ci` と `npm pack` を実行し、生成したアーカイブをインストールしてください。ESM形式で、TypeScriptの型定義を同梱しています。CommonJSのコードからも、Node.js 22.12以上なら `require()` で読み込めます。
+公開後は `npm install @kurashina-design/japan-holidays` でインストールできます。開発中は `packages/node` で `npm ci` と `npm pack` を実行し、生成したアーカイブをインストールしてください。ESM形式で、TypeScriptの型定義を同梱しています。CommonJSのコードからも、Node.js 22.12以上なら `require()` で読み込めます。
 
 ```ts
-import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina/japan-holidays";
+import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina-design/japan-holidays";
 
 console.table(getHolidays(2026));
 getHolidays(2026, "desc");

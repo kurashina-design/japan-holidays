@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { test } from "node:test";
-import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina/japan-holidays";
+import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina-design/japan-holidays";
 
 function fixture(name) {
   const path = new URL(`../../../tests/fixtures/${name}.tsv`, import.meta.url);
@@ -85,7 +85,7 @@ test("invalid JavaScript values", () => {
 });
 
 test("CommonJS require loads the same API", () => {
-  const required = createRequire(import.meta.url)("@kurashina/japan-holidays");
+  const required = createRequire(import.meta.url)("@kurashina-design/japan-holidays");
   assert.equal(required.getHoliday, getHoliday);
   assert.equal(required.getHoliday("2026-11-23").name, "勤労感謝の日");
 });
