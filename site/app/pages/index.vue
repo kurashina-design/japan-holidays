@@ -26,7 +26,7 @@ const features = computed(() =>
 );
 
 const installs = [
-  { label: "Java", slot: "java", code: "<dependency>\n  <groupId>jp.kurashina</groupId>\n  <artifactId>japan-holidays</artifactId>\n  <version>0.1.0</version>\n</dependency>" },
+  { label: "Java", slot: "java", code: "<dependency>\n  <groupId>jp.kurashina</groupId>\n  <artifactId>japan-holidays</artifactId>\n  <version>1.0.0</version>\n</dependency>" },
   { label: "Node.js", slot: "node", code: "npm install @kurashina-design/japan-holidays" },
   { label: "Python", slot: "python", code: "pip install japan-holidays" },
 ];

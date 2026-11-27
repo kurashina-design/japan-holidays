@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "japan-holidays"
-version = "0.1.0"
+version = "1.0.0"
 description = "Japanese public holidays from the Cabinet Office CSV"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -14,6 +14,7 @@ authors = [{ name = "Tomohiro Kaneda (Kurashina Design)", email = "oss@kurashina
 dependencies = []
 keywords = ["japan", "japanese", "holiday", "holidays", "public holidays", "calendar", "shukujitsu", "祝日"]
 classifiers = [
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Natural Language :: English",
     "Natural Language :: Japanese",
@@ -30,6 +31,7 @@ Homepage = "https://japan-holidays.kurashina.jp/"
 Documentation = "https://japan-holidays.kurashina.jp/docs/getting-started"
 Repository = "https://github.com/kurashina-design/japan-holidays"
 Issues = "https://github.com/kurashina-design/japan-holidays/issues"
+Changelog = "https://github.com/kurashina-design/japan-holidays/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>jp.kurashina</groupId>
   <artifactId>japan-holidays</artifactId>
-  <version>0.1.0</version>
+  <version>1.0.0</version>
   <name>Japan Holidays</name>
   <description>Japanese public holidays from the Cabinet Office CSV</description>
   <url>https://japan-holidays.kurashina.jp/</url>

@@ -30,6 +30,7 @@ jobs:
         with:
           python-version: "3.x"
       - run: python scripts/update-holidays.py --check
+      - run: python scripts/check-versions.py
       - run: python -m unittest discover -s tests -v
 
   java:

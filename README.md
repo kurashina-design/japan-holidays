@@ -21,7 +21,7 @@ Add this Maven dependency. To use a local build during development, run
 <dependency>
   <groupId>jp.kurashina</groupId>
   <artifactId>japan-holidays</artifactId>
-  <version>0.1.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
@@ -213,7 +213,8 @@ creating the PR. The separate checks on a bot-created PR may require a
 repository member with write access to approve their run.
 Package publication is a manual release task.
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose changes and the
-license terms for contributions.
+license terms for contributions, and [CHANGELOG.md](CHANGELOG.md) for the
+changes in each release.
 
 ## Website
 

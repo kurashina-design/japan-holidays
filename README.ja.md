@@ -10,7 +10,7 @@ Japan Holidaysは、内閣府の公式データに基づいて日本の祝日・
 
 ### Java 8以上
 
-Maven座標は `jp.kurashina:japan-holidays:0.1.0` です。[Mavenの依存関係設定例](README.md#java-8)を参照してください。開発中に利用する場合は、先に `mvn -f packages/java/pom.xml install` でローカルリポジトリに登録します。
+Maven座標は `jp.kurashina:japan-holidays:1.0.0` です。[Mavenの依存関係設定例](README.md#java-8)を参照してください。開発中に利用する場合は、先に `mvn -f packages/java/pom.xml install` でローカルリポジトリに登録します。
 
 ```java
 import jp.kurashina.japanholidays.Holidays;
@@ -142,7 +142,7 @@ GitHub Actionsが毎週CSVを確認し、更新があればデータを再生成
 
 ローカルで更新するには `python3 scripts/update-holidays.py`、保存済みデータを検証するには `python3 scripts/update-holidays.py --check` を実行してください。公式CSVを取得済みの場合は `--csv path/to/syukujitsu.csv` を指定できます。新しいスナップショットの取得時刻にはファイルの更新時刻を使います。
 
-変更を提案する場合は関連するテストを添えてください。共通テストケースは [tests/fixtures](tests/fixtures) に追加し、同梱データは更新スクリプトで生成します。[ローカルテストのコマンド](README.md#updating-data-and-contributing)を参照してください。パッケージ公開はデータ更新と分けて手動で行います。変更の提案方法と貢献に適用されるライセンスは [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) を参照してください。
+変更を提案する場合は関連するテストを添えてください。共通テストケースは [tests/fixtures](tests/fixtures) に追加し、同梱データは更新スクリプトで生成します。[ローカルテストのコマンド](README.md#updating-data-and-contributing)を参照してください。パッケージ公開はデータ更新と分けて手動で行います。変更の提案方法と貢献に適用されるライセンスは [CONTRIBUTING.ja.md](CONTRIBUTING.ja.md) を、各リリースの変更内容は [CHANGELOG.ja.md](CHANGELOG.ja.md) を参照してください。
 
 ## ウェブサイト
 

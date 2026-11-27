@@ -30,6 +30,7 @@ JDK 8以上とMaven、Node.js 22以上とnpm、Python 3.9以上が必要です�
 
 ```sh
 python3 scripts/update-holidays.py --check
+python3 scripts/check-versions.py
 python3 -m unittest discover -s tests
 mvn -f packages/java/pom.xml verify
 (cd packages/node && npm ci && npm run typecheck && npm test)
@@ -67,6 +68,16 @@ PYTHONPATH=packages/python/src python3 -m unittest discover -s packages/python/t
 ## セキュリティ上の問題の報告
 
 セキュリティ上の脆弱性は、公開Issueで報告しないでください。このリポジトリの **Security** タブにある、GitHubの非公開の脆弱性報告機能を使用してください。
+
+## 変更履歴と版番号
+
+利用者に関係する変更は `CHANGELOG.md` と `CHANGELOG.ja.md` に記録してください。Java・Node.js・Pythonのパッケージは、常に同じ版番号を使い、セマンティックバージョニングに従います。
+
+- **メジャー** — APIの互換性を壊す変更。
+- **マイナー** — 機能の追加と、祝日データの更新。
+- **パッチ** — 祝日データを変えない不具合修正。
+
+Pull Requestでは版番号を変更しないでください。メンテナーがリリース時に設定し、`python3 scripts/check-versions.py` で一致を確認します。
 
 ## リリース
 

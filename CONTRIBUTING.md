@@ -43,6 +43,7 @@ Run the checks from the repository root:
 
 ```sh
 python3 scripts/update-holidays.py --check
+python3 scripts/check-versions.py
 python3 -m unittest discover -s tests
 mvn -f packages/java/pom.xml verify
 (cd packages/node && npm ci && npm run typecheck && npm test)
@@ -92,6 +93,19 @@ Update the English and Japanese documents in the same change. This applies to
 
 Do not report security vulnerabilities in public issues. Use GitHub's private
 vulnerability reporting on the **Security** tab of this repository instead.
+
+## Changelog and versions
+
+Record user-visible changes in `CHANGELOG.md` and `CHANGELOG.ja.md`. The Java,
+Node.js, and Python packages always share one version number, following
+Semantic Versioning:
+
+- **Major** for changes that break the API.
+- **Minor** for new features and holiday data updates.
+- **Patch** for fixes that do not change the holiday data.
+
+Do not change version numbers in a pull request. The maintainer sets them when
+releasing, and `python3 scripts/check-versions.py` checks that they match.
 
 ## Releases
 
