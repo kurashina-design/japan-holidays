@@ -15,7 +15,7 @@ and versions follow [Semantic Versioning](https://semver.org/):
 - **Patch** — bug fixes in code, packaging, or documentation that do not change
   the holiday data.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-11-28
 
 The first release.
 
