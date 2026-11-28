@@ -10,8 +10,8 @@ dependencies.
 
 ## Installation and usage
 
-The Python package is available on PyPI. The npm and Maven Central packages are
-not published yet; until then, use a local build as described below.
+The Java and Python packages are available on Maven Central and PyPI. The npm
+package is not published yet; until then, use a local build as described below.
 
 ### Java 8+
 
