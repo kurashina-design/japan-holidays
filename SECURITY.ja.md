@@ -15,7 +15,7 @@
 
 セキュリティ上の脆弱性は、公開のIssue、プルリクエスト、Discussionsで報告しないでください。
 
-GitHubの非公開の脆弱性報告を使ってください。このリポジトリの **Security** タブを開き、**Report a vulnerability** を選びます。使えない場合は、件名に「Security」と入れて <oss@kurashina.jp> へメールしてください。
+GitHubの非公開の脆弱性報告を使ってください。このリポジトリの **Security** タブを開き、**Report a vulnerability** を選びます。使えない場合は、<security@kurashina.jp> へメールしてください。
 
 できる範囲で、次の情報を書いてください。
 

@@ -20,7 +20,7 @@ discussions.
 
 Report them with GitHub's private vulnerability reporting: open the
 **Security** tab of this repository and choose **Report a vulnerability**. If
-you cannot use it, email <oss@kurashina.jp> with "Security" in the subject.
+you cannot use it, email <security@kurashina.jp>.
 
 Include as much of the following as you can:
 
