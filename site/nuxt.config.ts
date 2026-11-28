@@ -8,6 +8,9 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
   devtools: { enabled: false },
 
+  // A fixed, uncommon port avoids clashes with other local projects.
+  devServer: { port: 4300 },
+
   // The site imports the library source so the demo always uses the
   // bundled data in this repository.
   alias: {

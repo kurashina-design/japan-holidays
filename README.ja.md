@@ -149,7 +149,7 @@ GitHub Actionsが毎週CSVを確認し、更新があればデータを再生成
 ```sh
 cd site
 npm ci
-npm run dev       # http://localhost:3000
+npm run dev       # http://localhost:4300
 npx nuxt generate # .output/public に静的ファイルを出力
 ```
 

@@ -226,7 +226,7 @@ Node.js 22.12 or later.
 ```sh
 cd site
 npm ci
-npm run dev       # http://localhost:3000
+npm run dev       # http://localhost:4300
 npx nuxt generate # static files in .output/public
 ```
 
