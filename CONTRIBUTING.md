@@ -88,6 +88,9 @@ Update the English and Japanese documents in the same change. This applies to
 
 - Describe what changed and why, and link the related issue.
 - Make sure the checks above pass. GitHub Actions runs them on every pull request.
+- Do not credit AI tools in commits, tags, or the pull request (for example a
+  `Co-Authored-By: Claude` trailer or a "Generated with …" line), and do not
+  commit as an AI tool. The Attribution check fails if it finds any.
 
 ## Reporting security issues
 

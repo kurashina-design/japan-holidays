@@ -64,6 +64,7 @@ PYTHONPATH=packages/python/src python3 -m unittest discover -s packages/python/t
 
 - 何をなぜ変更したかを書き、関連するIssueへリンクしてください。
 - 上記の確認が通ることを確かめてください。すべてのPull Requestで、GitHub Actionsが同じ確認を実行します。
+- コミット、タグ、Pull RequestにAIツールの署名（`Co-Authored-By: Claude` の行や「Generated with …」の行など）を入れないでください。AIツールの名義でコミットすることもしないでください。見つかるとAttributionの確認が失敗します。
 
 ## セキュリティ上の問題の報告
 
