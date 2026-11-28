@@ -10,7 +10,8 @@ dependencies.
 
 ## Installation and usage
 
-Registry installation will be available after the initial release.
+The Python package is available on PyPI. The npm and Maven Central packages are
+not published yet; until then, use a local build as described below.
 
 ### Java 8+
 
@@ -69,8 +70,8 @@ isHoliday("2026-11-23"); // true
 
 ### Python 3.9+
 
-Run `pip install japan-holidays` after release, or `pip install ./packages/python`
-from the development checkout.
+Run `pip install japan-holidays`, or `pip install ./packages/python` from the
+development checkout.
 
 ```python
 from datetime import date

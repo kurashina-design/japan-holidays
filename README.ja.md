@@ -6,7 +6,7 @@ Japan Holidaysは、内閣府の公式データに基づいて日本の祝日・
 
 ## インストールと使い方
 
-レジストリからのインストールは、初回のパッケージ公開後に利用できます。
+PythonのパッケージはPyPIで公開しています。npmとMaven Centralのパッケージはまだ公開していません。公開までは、下に書いたローカルでのビルドをお使いください。
 
 ### Java 8以上
 
@@ -53,7 +53,7 @@ isHoliday("2026-11-23"); // true
 
 ### Python 3.9以上
 
-公開後は `pip install japan-holidays` でインストールできます。開発中はリポジトリ直下から `pip install ./packages/python` を実行してください。
+`pip install japan-holidays` でインストールできます。開発中はリポジトリ直下から `pip install ./packages/python` を実行してください。
 
 ```python
 from datetime import date
