@@ -110,5 +110,7 @@ releasing, and `python3 scripts/check-versions.py` checks that they match.
 
 ## Releases
 
-Package releases to Maven Central, npm, and PyPI are done manually by the
-maintainer and are separate from data updates.
+The maintainer publishes releases separately from data updates. PyPI and npm
+releases run from a manually started GitHub Actions workflow with trusted
+publishing, and Maven Central releases are published from the maintainer's
+machine.

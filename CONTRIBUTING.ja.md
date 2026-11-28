@@ -81,4 +81,4 @@ Pull Requestでは版番号を変更しないでください。メンテナー�
 
 ## リリース
 
-Maven Central、npm、PyPIへのパッケージ公開は、データ更新とは別に、メンテナーが手動で行います。
+パッケージの公開は、データ更新とは別にメンテナーが行います。PyPIとnpmへは、メンテナーが起動するGitHub Actionsのワークフローから Trusted Publishing で公開し、Maven Centralへはメンテナーの手元から公開します。

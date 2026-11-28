@@ -33,5 +33,6 @@ Holiday objects contain `name`, `date` (datetime.date), and `japanese_era_date`
 (for example, 令和8年1月1日). Use `holiday.date.isoformat()` for JSON dates.
 Era year one is displayed as 元年.
 
-See the [project documentation](https://github.com/kurashina-design/japan-holidays)
-and the included `NOTICE` for the data source and terms.
+See the [documentation](https://japan-holidays.kurashina.jp/) and the
+[source repository](https://github.com/kurashina-design/japan-holidays), and
+the included `NOTICE` for the data source and terms.

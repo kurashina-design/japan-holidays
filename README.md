@@ -149,9 +149,6 @@ derived display information. Holiday names and dates come from the official CSV.
 [Heisei transition](https://www.archives.go.jp/exhibition/digital/gozaii/history.html) ·
 [Reiwa transition](https://eco.mtk.nao.ac.jp/koyomi/topics/html/topics2020_2.html)
 
-Daily lookup results now contain an object. To retrieve the name from an
-existing call, access `name` (Java `getName()`) on the returned holiday.
-
 Japanese era input for annual, monthly, and daily searches is deferred for
 the initial release. Searches accept Gregorian dates, and results include
 the Japanese era display date. Era-based search may be reconsidered when

@@ -110,8 +110,6 @@ JSONとして表す場合の形です。
 
 Pythonのキーは `japanese_era_date` とし、日付をJSONにする際は `holiday.date.isoformat()` で文字列に変換します。和暦表示は収録期間内の昭和・平成・令和に対応し、初年は「元年」とします。和暦は表示用に算出し、祝日の名称と日付は公式CSVに従います。[平成への改元](https://www.archives.go.jp/exhibition/digital/gozaii/history.html) · [令和への改元](https://eco.mtk.nao.ac.jp/koyomi/topics/html/topics2020_2.html)
 
-日別取得は祝日オブジェクトを返す仕様になりました。従来の名称だけを使いたい場合は、取得結果の `name`（Javaでは `getName()`）を参照してください。
-
 和暦を入力する年別・月別・日別検索は、初版では見送ります。検索には西暦を指定し、結果に和暦の表示文字列を含めます。和暦入力の具体的な利用場面が明らかになった段階で、入力形式や改元時の扱いを含めて再検討します。
 
 ## 手元でAPIを試す

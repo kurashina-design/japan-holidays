@@ -26,5 +26,6 @@ uncovered years throw RangeError.
 Holiday objects contain `name`, `date` (YYYY-MM-DD), and `japaneseEraDate`
 (for example, 令和8年1月1日). Era year one is displayed as 元年.
 
-See the [project documentation](https://github.com/kurashina-design/japan-holidays)
-and the included `NOTICE` for the data source and terms.
+See the [documentation](https://japan-holidays.kurashina.jp/) and the
+[source repository](https://github.com/kurashina-design/japan-holidays), and
+the included `NOTICE` for the data source and terms.
