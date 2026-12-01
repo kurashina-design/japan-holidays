@@ -6,7 +6,7 @@ Japan Holidaysは、内閣府の公式データに基づいて日本の祝日・
 
 ## インストールと使い方
 
-JavaとPythonのパッケージは、Maven CentralとPyPIで公開しています。npmのパッケージはまだ公開していません。公開までは、下に書いたローカルでのビルドをお使いください。
+パッケージは、Maven Central、npm、PyPIで公開しています。
 
 ### Java 8以上
 
@@ -35,7 +35,7 @@ Holidays.isHoliday(LocalDate.of(2026, 11, 23)); // true
 
 ### Node.js 22以上（TypeScript / JavaScript）
 
-公開後は `npm install @kurashina-design/japan-holidays` でインストールできます。開発中は `packages/node` で `npm ci` と `npm pack` を実行し、生成したアーカイブをインストールしてください。ESM形式で、TypeScriptの型定義を同梱しています。CommonJSのコードからも、Node.js 22.12以上なら `require()` で読み込めます。
+`npm install @kurashina-design/japan-holidays` でインストールできます。開発中は `packages/node` で `npm ci` と `npm pack` を実行し、生成したアーカイブをインストールしてください。ESM形式で、TypeScriptの型定義を同梱しています。CommonJSのコードからも、Node.js 22.12以上なら `require()` で読み込めます。
 
 ```ts
 import { getHoliday, getHolidays, getHolidaysForMonth, isHoliday } from "@kurashina-design/japan-holidays";

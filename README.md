@@ -10,8 +10,7 @@ dependencies.
 
 ## Installation and usage
 
-The Java and Python packages are available on Maven Central and PyPI. The npm
-package is not published yet; until then, use a local build as described below.
+The packages are available on Maven Central, npm, and PyPI.
 
 ### Java 8+
 
@@ -49,8 +48,9 @@ Holidays.isHoliday(LocalDate.of(2026, 11, 23)); // true
 
 ### Node.js 22+ (TypeScript and JavaScript)
 
-Run `npm install @kurashina-design/japan-holidays` after release. For a local build, run
-`npm ci` and `npm pack` in `packages/node`, then install the generated tarball.
+Run `npm install @kurashina-design/japan-holidays`. To use a local build during
+development, run `npm ci` and `npm pack` in `packages/node`, then install the
+generated tarball.
 The package is ESM and includes TypeScript declarations. CommonJS code can
 load it with `require()` on Node.js 22.12 or later.
 
