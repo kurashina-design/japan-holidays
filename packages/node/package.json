@@ -1,7 +1,7 @@
 {
   "name": "@kurashina-design/japan-holidays",
   "version": "1.0.0",
-  "description": "Japanese public holidays from the Cabinet Office CSV",
+  "description": "Japanese public holiday libraries for Java, Node.js, and Python, built from the official Cabinet Office data / 内閣府の公式データによる日本の祝日ライブラリ（Java・Node.js・Python）",
   "author": {
     "name": "Tomohiro Kaneda (Kurashina Design)",
     "email": "oss@kurashina.jp"

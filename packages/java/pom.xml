@@ -7,7 +7,7 @@
   <artifactId>japan-holidays</artifactId>
   <version>1.0.0</version>
   <name>Japan Holidays</name>
-  <description>Japanese public holidays from the Cabinet Office CSV</description>
+  <description>Japanese public holiday libraries for Java, Node.js, and Python, built from the official Cabinet Office data / 内閣府の公式データによる日本の祝日ライブラリ（Java・Node.js・Python）</description>
   <url>https://japan-holidays.kurashina.jp/</url>
   <licenses>
     <license>

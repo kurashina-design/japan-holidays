@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "japan-holidays"
 version = "1.0.0"
-description = "Japanese public holidays from the Cabinet Office CSV"
+description = "Japanese public holiday libraries for Java, Node.js, and Python, built from the official Cabinet Office data / 内閣府の公式データによる日本の祝日ライブラリ（Java・Node.js・Python）"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
