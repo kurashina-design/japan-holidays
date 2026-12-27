@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="128" viewBox="0 0 64 128">
+  <!-- One tile of tatewaku, the rising steam pattern: pairs of lines that swell and narrow in turn. -->
+  <g fill="none" stroke="#000">
+    <path d="M26 0C26 28 8 36 8 64S26 100 26 128M38 0C38 28 56 36 56 64S38 100 38 128"/>
+    <path d="M20 0C20 28 2 36 2 64S20 100 20 128M44 0C44 28 62 36 62 64S44 100 44 128"/>
+  </g>
+</svg>

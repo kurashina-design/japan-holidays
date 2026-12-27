@@ -1,5 +1,6 @@
 {
   "nav": {
+    "searchPlaceholder": "Search docs",
     "docs": "Docs",
     "demo": "Try it",
     "github": "GitHub repository",
@@ -58,10 +59,16 @@
     "toc": "On this page"
   },
   "footer": {
-    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design). Code under the MIT License.",
-    "data": "Holiday data: Cabinet Office, Government of Japan",
-    "builtWith": "Built with {nuxt}, {ui}, and {content}.",
-    "by": "An open-source project by"
+    "label": "Footer",
+    "about": "Japan Holidays is open source by Kurashina\u00a0Design (MIT)",
+    "read": "Read",
+    "gettingStarted": "Getting started",
+    "usage": "Usage",
+    "api": "API reference",
+    "install": "Install",
+    "connect": "Connect",
+    "source": "Holiday data: Cabinet Office, Government of Japan",
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design)"
   },
   "notFound": "Page not found",
   "brand": {

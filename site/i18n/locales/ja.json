@@ -1,5 +1,6 @@
 {
   "nav": {
+    "searchPlaceholder": "ドキュメントを検索",
     "docs": "ドキュメント",
     "demo": "試す",
     "github": "GitHubリポジトリ",
@@ -58,10 +59,16 @@
     "toc": "このページの内容"
   },
   "footer": {
-    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design). ソースコードはMITライセンスです。",
-    "data": "祝日データ：内閣府",
-    "builtWith": "このサイトは{nuxt}、{ui}、{content}で作っています。",
-    "by": "開発："
+    "label": "フッター",
+    "about": "Japan Holidays は Kurashina\u00a0Design のオープンソース（MIT）",
+    "read": "読む",
+    "gettingStarted": "はじめに",
+    "usage": "使い方",
+    "api": "APIリファレンス",
+    "install": "入手する",
+    "connect": "つながる",
+    "source": "祝日データ：内閣府",
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design)"
   },
   "notFound": "ページが見つかりません",
   "brand": {
