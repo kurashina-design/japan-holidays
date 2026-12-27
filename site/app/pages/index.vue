@@ -34,18 +34,21 @@ const installs = [
 
 <template>
   <div>
-    <UPageHero
-      :title="t('hero.title')"
-      :description="t('hero.description')"
-      :links="[
-        { label: t('hero.start'), to: localePath('/docs/getting-started'), trailingIcon: 'i-lucide-arrow-right', size: 'xl' },
-        { label: t('hero.demo'), to: '#demo', color: 'neutral', variant: 'subtle', size: 'xl' },
-      ]"
-    >
-      <template #headline>
-        <UBadge :label="t('hero.badge')" variant="subtle" />
-      </template>
-    </UPageHero>
+    <div class="relative overflow-hidden">
+      <div class="hero-tatewaku pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+      <UPageHero
+        :title="t('hero.title')"
+        :description="t('hero.description')"
+        :links="[
+          { label: t('hero.start'), to: localePath('/docs/getting-started'), trailingIcon: 'i-lucide-arrow-right', size: 'xl' },
+          { label: t('hero.demo'), to: '#demo', color: 'neutral', variant: 'subtle', size: 'xl' },
+        ]"
+      >
+        <template #headline>
+          <UBadge :label="t('hero.badge')" variant="subtle" />
+        </template>
+      </UPageHero>
+    </div>
 
     <UPageSection :title="t('features.title')" :features="features" />
 
